@@ -1,5 +1,20 @@
 # Guide how use giflib
 
+Better if you lock at code. It have some comments, and you will understand what it doing. 
+
+## Gif structure
+
+`Frames: { gifFrame.GifFrame }` - list of frames 
+
+`Frame: number` - current frame
+
+`ImageLabel` - parent of gif. Frames use all size of this frame.
+
+`AnimationRunning: boolean` - animation running now
+
+`LoopAnimation: boolean` - gif will repeat where it ended
+
+`IsLoaded: boolean` - show that frames loaded or not. 
 
 ## Functions
 
@@ -20,6 +35,12 @@
 `Next(self: Gif)` - Next frame
 
 `Hide(self: Gif)` - Hide gif (hide all gif frames)
+
+`SetBackgroundTeasparency(self: Gif, newTransparency: number`
+
+`SetBackgroundColor(self: Gif, newColor: Color3)`
+
+`SetTransparency(self: Gif, newTransparency: number)` - Set trancparency of gif image
 
 `Destroy(self: Gif)` - Destroy gif. Destroying table, events and frames. Fire Destroying event
 
@@ -45,7 +66,7 @@ Gif frame struct not contain this methods,but  you can call them as `giflib.Fram
 
 ## Example
 
-```
+```luau
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -56,7 +77,7 @@ local imageLabel = Instance.new("ImageLabel")
 imageLabel.Parent = Players.LocalPlayer.PlayerGui:WaitForChild("ScreenGui")
 imageLabel.Size = UDim2.fromScale(1, 1)
 
-local mygif = giflib.new(
+local mygif = giflib.Gif.new(
 	imageLabel,
 	{
 		giflib.Frame.new("85510906103514", 0.08),
