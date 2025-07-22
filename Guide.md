@@ -2,61 +2,117 @@
 
 Better if you lock at code. It have some comments, and you will understand what it doing. 
 
+This library must running on client.
+
 ## Gif structure
 
-`Frames: { gifFrame.GifFrame }` - list of frames 
+### `Frames: { gifFrame.GifFrame }`
+List of frames.
 
-`Frame: number` - current frame
+### `Frame: number`
+Current frame
 
-`ImageLabel` - parent of gif. Frames use all size of this frame.
+### `Parent`
+parent of gif. Frames use all size of this frame. You can change it while animation running.
 
-`AnimationRunning: boolean` - animation running now
+### `AnimationRunning: boolean`
+animation running now
 
-`LoopAnimation: boolean` - gif will repeat where it ended
+### `LoopAnimation: boolean`
+gif will repeat where it ended
 
-`IsLoaded: boolean` - show that frames loaded or not. 
+### `IsLoaded: boolean`
+show that frames loaded or not
+
+### `Mode: number`
+Gif mode. See [`gif.Mode`](#modes)
 
 ## Functions
 
 ### Gif functions
 
-`new(Label: Frame, images: { Frame.GifFrame }, loopAnimation: boolean?): Gif` - gif constructor.
+#### `new(frames: { [number]: gifFrame.GifFrame }?,
+	parent: Frame?,
+	loopAnimation: boolean?,
+	ShowFirstFrameBeforeStart: boolean?,
+	mode: number?): Gif`
 
-`StartAnimation(self: Gif)` - start gif animation
+gif constructor.
 
-`StopAnimation(self: Gif)` - stop animation
+you must specificity parent(you can do it later) for gif animation can working.
 
-`ResetAnimation(self: Gif)` - Reset animation.
+loopAnimation - animation is looped
 
-`Preload(self: Gif)` - Preload images. Waiting while images not loading
+If ShowFirstFrameBeforeStart is true first frame will showing before `gif.StartAnimation` call.
 
-`SetFrame(self: Gif, frame: number)` - set current frame, that showing now
+mode is value from [`gif.Mode`](#modes)
 
-`Next(self: Gif)` - Next frame
+Parent is 
 
-`Hide(self: Gif)` - Hide gif (hide all gif frames)
+#### `StartAnimation(self: Gif, noWaitPreload: boolean?)`
+start gif animation. If gif not been preloaded yet thins function will run `gif.Preload`(you can skip that if you set arg noWaitPreload to true)
 
-`SetBackgroundTeasparency(self: Gif, newTransparency: number`
+#### `StopAnimation(self: Gif)`
+stop animation
 
-`SetBackgroundColor(self: Gif, newColor: Color3)`
+#### `ResetAnimation(self: Gif)`
+Reset animation.
 
-`SetTransparency(self: Gif, newTransparency: number)` - Set trancparency of gif image
+#### `Preload(self: Gif)`
+Preload images. Waiting while images not loading.
 
-`Destroy(self: Gif)` - Destroy gif. Destroying table, events and frames. Fire Destroying event
+You should always preload gif before start it, otherwise you can notice the passes of personnel and flickering
+
+#### `SetFrame(self: Gif, frame: number)`
+Set current frame, that showing now
+
+#### `Next(self: Gif)`
+Next frame
+
+#### `Hide(self: Gif)`
+Hide gif (hide all gif frames)
+
+#### `SetBackgroundTeasparency(self: Gif, newTransparency: number`
+Set BackgroundTransparency of Images
+
+#### `SetBackgroundColor(self: Gif, newColor: Color3)`
+Set Frames background color
+
+#### `SetTransparency(self: Gif, newTransparency: number)`
+Set trancparency of gif image
+
+#### `SetResampleMode(self: Gif resampleMode: Enum.ResamplerMode)`
+Set frames resample mode
+
+#### `SetScaleType(self: GifStruct, scaleType: Enum.ScaleType)`
+Set Frames scale type
+
+#### `AddFrame(self: GifStruct, frame: gifFrame.GifFrame)`
+Add frame to gif.
+
+PS: you still can add/remove frames to `gif.Frames` table. If add frame manually you should run `gif.Preload`
+
+#### `Destroy(self: Gif)`
+Destroy gif. Destroying table, events and frames. Fire Destroying event
 
 ### Frame functions
 
-Gif frame struct not contain this methods,but  you can call them as `giflib.Frame.<method>(Frame, ...)`. Why? I think it's waste of memory.
+Gif frame struct not contain this methods, but  you can call them as `giflib.Frame.<method>(Frame, ...)`. Why? I think it's waste of memory.
 
-`new(id: string, t: number): GifFrame` - Frame constructor
+#### `new(id: string, t: number): GifFrame`
+Frame constructor
 
-`Show(self: GifFrame, parent: Frame)` - Show frame. `parent` is Gif.ImageLabel
+#### `Show(self: GifFrame, parent: Frame)` - Show frame. `parent` is Gif.ImageLabel
 
-`WaitLoading(self: GifFrame)` - Wait while frame is loading
+#### `WaitLoading(self: GifFrame)`
 
-`Hide(self: GifFrame)`- Hide gif frame
+Wait while frame is loading
 
-`Destroy(self: GifFrame)` - Destroy gif frame
+#### `Hide(self: GifFrame)`
+Hide gif frame
+
+#### `Destroy(self: GifFrame)`
+Destroy gif frame
 
 ## Events
 
@@ -64,13 +120,24 @@ Gif frame struct not contain this methods,but  you can call them as `giflib.Fram
 
 `Destroying` - Fire on destroying gif
 
+## Modes
+
+Is enum 
+```lua
+gif.Mode.<Value>
+```
+
+Gif will have those modes:
++ `Combine` (Personnel are superimposed on each other)
++ `Replace` (Personnel replace each other)
+
 ## Example
 
 ```luau
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local giflib = require(ReplicatedStorage.shared.giflib)
+local giflib = require(ReplicatedStorage.Pacakges.giflib)
 
 local imageLabel = Instance.new("ImageLabel")
 
@@ -78,7 +145,6 @@ imageLabel.Parent = Players.LocalPlayer.PlayerGui:WaitForChild("ScreenGui")
 imageLabel.Size = UDim2.fromScale(1, 1)
 
 local mygif = giflib.Gif.new(
-	imageLabel,
 	{
 		giflib.Frame.new("85510906103514", 0.08),
 		giflib.Frame.new("108084812514916", 0.08),
@@ -93,6 +159,7 @@ local mygif = giflib.Gif.new(
 		giflib.Frame.new("126380322008457", 0.08),
 		giflib.Frame.new("73999504428848", 1)
 	},
+	imageLabel,
 	true
 )
 
