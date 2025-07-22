@@ -50,13 +50,18 @@ mode is value from [`gif.Mode`](#modes)
 Parent is 
 
 #### `StartAnimation(self: Gif, noWaitPreload: boolean?)`
-start gif animation. If gif not been preloaded yet thins function will run `gif.Preload`(you can skip that if you set arg noWaitPreload to true)
+start gif animation. If gif not been preloaded yet thins function will run `gif.Preload`(you can skip that if you set arg noWaitPreload to true). 
+
+If animation not been reset it will resume animation.
 
 #### `StopAnimation(self: Gif)`
-stop animation
+Stop/pause animation
 
 #### `ResetAnimation(self: Gif)`
 Reset animation.
+
+#### `RestartAnimation(self: Gif)`
+Restart Animation. Reset and start animation.
 
 #### `Preload(self: Gif)`
 Preload images. Waiting while images not loading.
