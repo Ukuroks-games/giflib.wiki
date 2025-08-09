@@ -1,6 +1,6 @@
 # Gif
 
-This is the main `giflib` class. Have name `gif`
+This is the main `giflib` class. Have name `giflib.gif`
 
 ## Properties
 
@@ -10,7 +10,7 @@ List of frames.
 ### `Frame: number`
 Current frame
 
-### `Parent`
+### `Parent: GuiBase?`
 Parent of gif. Frames use all size of this frame. You can change it while animation running.
 
 ### `AnimationRunning: boolean`
@@ -28,7 +28,7 @@ Gif mode. See [`gif.Mode`](#modes)
 ## Events
 
 ### `Completed`
-Fire on animation is ended. If animation is looped fires on every restarting
+Fires when the animation completes. If the animation is looping, it fires every time it restarts.
 
 ### `Destroying` 
 
@@ -46,12 +46,12 @@ You must specificity parent(you can do it later) for gif animation can working.
 
 If `ShowFirstFrameBeforeStart` is true first frame will showing before `gif.StartAnimation` call.
 
-`mode` is value from [`gif.Mode`](#modes)
+`mode` is value from [`gif.Mode`](#modes) enum.
 
 The `Parent` element is simply a frame that contains all the frames while they are being displayed.
 
 ### `StartAnimation(self: Gif, noWaitPreload: boolean?)`
-start gif animation. If gif not been preloaded yet thins function will run `gif.Preload`(you can skip that if you set arg noWaitPreload to true). 
+start gif animation. If gif not been preloaded yet thins function will run [gif.Preload](#preloadself-gif-skip-number--boolean)(you can skip that if you set arg `noWaitPreload` to true). 
 
 If animation not been reset it will resume animation.
 
@@ -59,13 +59,15 @@ If animation not been reset it will resume animation.
 Stop/pause animation
 
 ### `ResetAnimation(self: Gif)`
-Reset animation.
+Set animation to start position. Don't stopping animation
 
 ### `RestartAnimation(self: Gif)`
-Restart Animation. Reset and start animation.
+Restart Animation. Run animation from start position.
 
-### `Preload(self: Gif)`
-Preload images. Waiting while images not loading.
+### `Preload(self: Gif, skip: number? | boolean?)`
+Preload images. Waiting while images loading.
+
+`skip` - `true` for skip waiting of `IsLoaded`, or max delay
 
 You should always preload gif before start it, otherwise you can notice the passes of personnel and flickering
 
@@ -78,7 +80,7 @@ Can be called manually to perform a single animation.
 Set current frame, that showing now
 
 ### `Next(self: Gif)`
-Next frame
+Next frame. If you need manually control animation.
 
 ### `Hide(self: Gif)`
 Hide gif (hide all gif frames)
@@ -101,7 +103,8 @@ Set Frames scale type
 ### `AddFrame(self: GifStruct, frame: gifFrame.GifFrame)`
 Add frame to gif.
 
-PS: you still can add/remove frames to `gif.Frames` table. If add frame manually you should run `gif.Preload`
+PS: you still can add/remove frames to [gif.Frames](#frames--gifframegifframe-) table. If add frame manually you should run [gif.Preload](#preloadself-gif-skip-number--boolean)
+
 
 ### `Destroy(self: Gif)`
 Destroy gif. Destroying table, events and frames. Fire Destroying event
@@ -116,3 +119,5 @@ gif.Mode.<Value>
 Gif will have those modes:
 + `Combine` (Personnel are superimposed on each other)
 + `Replace` (Personnel replace each other)
+
+`Replace` is default mode.
